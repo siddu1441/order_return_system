@@ -9,10 +9,6 @@ import StatusBadge from '../../components/StatusBadge';
  *  – Must not already have an active return (pending or approved).
  */
 function getReturnEligibility(order) {
-  const now = new Date();
-  const orderDate = new Date(order.order_date || order.created_at);
-  const diffDays = Math.floor((now - orderDate) / (1000 * 60 * 60 * 24));
-
   if (order.return_status === 'pending' || order.return_status === 'approved') {
     return {
       eligible: false,
@@ -24,10 +20,10 @@ function getReturnEligibility(order) {
     return { eligible: false, reason: 'Return already requested' };
   }
 
-  if (diffDays > 30) {
+  if (order.is_return_eligible === false) {
     return {
       eligible: false,
-      reason: `Return window expired (${diffDays} days ago)`,
+      reason: 'Return window expired (30 days limit)',
     };
   }
 

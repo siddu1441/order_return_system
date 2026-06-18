@@ -21,9 +21,9 @@ const createReturn = async (req, res, next) => {
       return res.status(400).json({ error: 'order_id must be a valid integer.', field: 'order_id' });
     }
 
-    // 1. Fetch the order and verify ownership
+    // 1. Fetch the order and verify ownership, plus DB-authoritative eligibility
     const { rows: orderRows } = await db.query(
-      'SELECT id, user_id, order_date FROM orders WHERE id = $1',
+      "SELECT id, user_id, order_date, NOW() - order_date <= INTERVAL '30 days' AS is_return_eligible FROM orders WHERE id = $1",
       [parsedOrderId]
     );
 
@@ -37,13 +37,8 @@ const createReturn = async (req, res, next) => {
       return res.status(403).json({ error: 'You do not have access to this order.' });
     }
 
-    // 2. Check 30-day return window
-    const orderDate = new Date(order.order_date);
-    const now = new Date();
-    const diffMs = now - orderDate;
-    const diffDays = diffMs / (1000 * 60 * 60 * 24);
-
-    if (diffDays > 30) {
+    // 2. Check 30-day return window using DB's authoritative response
+    if (!order.is_return_eligible) {
       return res.status(400).json({
         error: 'Return window has expired. Orders can only be returned within 30 days of the order date.',
       });
@@ -62,12 +57,12 @@ const createReturn = async (req, res, next) => {
       });
     }
 
-    // Insert the return request
+    // Insert the return request (always attributed to the order's user_id, even if admin creates it)
     const { rows: inserted } = await db.query(
       `INSERT INTO return_requests (order_id, user_id, reason, condition, status)
        VALUES ($1, $2, $3, $4, 'pending')
        RETURNING *`,
-      [parsedOrderId, req.user.id, reason, condition]
+      [parsedOrderId, order.user_id, reason, condition]
     );
 
     res.status(201).json(inserted[0]);
