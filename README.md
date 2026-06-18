@@ -1,103 +1,582 @@
-# ReturnHub — Order Returns System
+<div align="center">
 
-ReturnHub is a full-stack web application designed for managing e-commerce order returns. It features a modern, Stripe/Linear-inspired light-first design system with dark mode support, distinct roles for customers and administrators, and a robust backend.
+# ↩ ReturnHub
 
-## 🚀 Setup and Run Instructions
+### Full-Stack Order Returns Management System
+
+A production-ready web application where customers submit return requests for orders and admins review, approve, or reject them — built with React, Redux Toolkit, Node.js, Express, and PostgreSQL.
+
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Express](https://img.shields.io/badge/Express-4.x-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2.x-764ABC?style=flat-square&logo=redux&logoColor=white)](https://redux-toolkit.js.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+
+---
+
+**[Features](#-features) · [Tech Stack](#-tech-stack) · [Quick Start](#-quick-start) · [API Reference](#-api-reference) · [Project Structure](#-project-structure) · [Business Rules](#-business-rules)**
+
+</div>
+
+---
+
+## ✨ Features
+
+### Customer Portal
+- 📦 **Order Dashboard** — View all orders with product images, amounts, and dates
+- ↩ **Return Requests** — Submit returns with reason and item condition selection
+- ✅ **Eligibility Checks** — Visual indicators and tooltips for return eligibility (30-day window, duplicate detection)
+- 📊 **Return History** — Track return request statuses in real time
+
+### Admin Dashboard
+- 🛡️ **Admin Review Panel** — Filterable table of all return requests across customers
+- ⚡ **Quick Actions** — One-click approve/reject with optional admin notes
+- 📋 **Full Detail View** — Status timeline, order information, and customer details
+
+### Shared
+- 🔐 **JWT Authentication** — Secure login with role-based access control
+- 🌙 **Dark / Light Mode** — System-aware theme toggle persisted to localStorage
+- 🔔 **Toast Notifications** — Animated feedback for all async actions
+- 💀 **Loading Skeletons** — Shimmer animations during API calls
+- 📱 **Fully Responsive** — Mobile-first design with hamburger navigation
+- ♿ **Accessible** — Semantic HTML, ARIA labels, keyboard navigation, screen reader support
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technologies |
+|:------|:-------------|
+| **Frontend** | React 19, Redux Toolkit, React Router 7, Axios, Vite 8 |
+| **Backend** | Node.js, Express 4, JWT (`jsonwebtoken`), `bcryptjs` |
+| **Database** | PostgreSQL 14+ (raw SQL via `pg` — no ORM) |
+| **Styling** | Vanilla CSS with 100+ design tokens, CSS custom properties, light/dark themes |
+| **Design** | Stripe/Linear-inspired, Inter + JetBrains Mono fonts, glassmorphism navbar |
+
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
-- **Node.js** (v18+ recommended)
-- **PostgreSQL** (Running locally on default port 5432)
 
-### 1. Database Setup
-Ensure PostgreSQL is running. Create a database named `order_returns`:
+- [Node.js](https://nodejs.org/) v18 or higher
+- [PostgreSQL](https://www.postgresql.org/download/) v14 or higher (running on port 5432)
+- npm v9+
+
+### 1. Clone the Repository
+
 ```bash
-createdb order_returns -U postgres
-# or via psql: CREATE DATABASE order_returns;
+git clone https://github.com/your-username/order-returns-system.git
+cd order-returns-system
 ```
 
-### 2. Backend Setup
-Navigate to the `server` directory, install dependencies, and configure your environment.
+### 2. Set Up the Database
 
 ```bash
+# Create a PostgreSQL database
+createdb order_returns
+```
+
+### 3. Configure Environment Variables
+
+```bash
+# Server configuration
+cp server/.env.example server/.env
+```
+
+Edit `server/.env` with your PostgreSQL credentials:
+
+```env
+DATABASE_URL=postgresql://postgres:your_password@localhost:5432/order_returns
+JWT_SECRET=your-secure-secret-key
+PORT=3001
+```
+
+### 4. Install Dependencies & Initialize Database
+
+```bash
+# Install server dependencies and seed the database
 cd server
 npm install
-```
+npm run reset    # Creates tables + seeds demo data
 
-Create a `.env` file in the `server` directory (or use the one provided) with the following variables:
-```env
-PORT=3001
-DB_USER=postgres
-DB_PASSWORD=your_db_password
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=order_returns
-JWT_SECRET=supersecretjwtkey_change_in_production
-```
-
-**Initialize the Database:**
-We've provided a utility script to create all tables and populate them with fresh demo data.
-```bash
-npm run reset
-```
-
-**Start the Backend:**
-```bash
-npm run dev
-```
-*The API will run on http://localhost:3001*
-
-### 3. Frontend Setup
-Open a new terminal window, navigate to the `client` directory, and install dependencies.
-
-```bash
-cd client
+# Install client dependencies
+cd ../client
 npm install
 ```
 
-**Start the Frontend:**
+### 5. Start Development Servers
+
 ```bash
+# Terminal 1 — Start the backend (port 3001)
+cd server
+npm run dev
+
+# Terminal 2 — Start the frontend (port 5173)
+cd client
 npm run dev
 ```
-*The app will run on http://localhost:5173*
 
-### Demo Accounts
-You can log in using the quick-action buttons on the login page, or manually with the following credentials (password is `password123` for all):
-- **Admin**: `admin@example.com`
-- **Customers**: `alice@example.com`, `bob@example.com`, `carol@example.com`
+### 6. Open the App
+
+Navigate to **http://localhost:5173** — the app will open automatically.
 
 ---
 
-## 🛠️ Technology Stack
+## 🔑 Demo Accounts
 
-**Frontend:**
-- **React** (via Vite) — UI library
-- **Redux Toolkit** — Global state management (auth, returns)
-- **React Router** — Client-side routing
-- **Vanilla CSS (Variables)** — Custom, token-driven design system mimicking Stripe/Linear aesthetics
-- **Axios** — API communication with request/response interceptors
+All accounts use the password: **`password123`**
 
-**Backend:**
-- **Node.js & Express** — RESTful API framework
-- **PostgreSQL** — Relational database
-- **pg (node-postgres)** — PostgreSQL client for Node
-- **bcryptjs** — Password hashing
-- **jsonwebtoken (JWT)** — Stateless authentication
+| Role | Name | Email | Notes |
+|:-----|:-----|:------|:------|
+| 🛡️ Admin | Admin Sarah | `admin@example.com` | Full access to all returns |
+| 🛡️ Admin | Admin Marcus | `marcus@example.com` | Full access to all returns |
+| 👤 Customer | Alice Johnson | `alice@example.com` | Has 2 orders, 1 pending return |
+| 👤 Customer | Bob Williams | `bob@example.com` | Has 2 orders, 1 approved return |
+| 👤 Customer | Carol Davis | `carol@example.com` | Has 2 orders, no returns yet |
 
----
+> **💡 Tip:** The login page has quick-access buttons — **"Login as Admin"** and **"Login as Customer"** — for fast demo entry.
 
-## 💡 Assumptions Made During Development
+### Seed Data Overview
 
-1. **Scope of Returns**: A user can only request a return for an order within a 30-day window from the purchase date. Furthermore, an order can only have one active (pending or approved) return request at a time.
-2. **Simplified Products**: For this prototype, products are deeply integrated into the orders table. In a fully normalized production system, `Products` would be its own entity.
-3. **Database Reset**: It is assumed that reviewers/users will want to easily reset the application to a known state for demonstration purposes, hence the robust `reset-db.js` script.
-4. **Theme Persistence**: Dark/Light mode preferences are assumed to be device-specific and are persisted in `localStorage` rather than synced to the user profile in the database.
+| Data | Count | Details |
+|:-----|:------|:--------|
+| **Users** | 5 | 2 admins + 3 customers |
+| **Orders** | 6 | 4 within 30-day return window, 2 expired |
+| **Returns** | 2 | 1 pending (Alice — defective headphones), 1 approved (Bob — wrong color AirPods) |
 
 ---
 
-## 🤖 AI Collaboration Note
+## 📡 API Reference
 
-**Tools Used**: This project was developed in pair-programming collaboration with the Antigravity IDE agent (powered by Google's Gemini models).
+Base URL: `http://localhost:3001/api`
 
-**How they helped**: The AI agent dramatically accelerated the development lifecycle by rapidly scaffolding the React frontend and Express backend. It was instrumental in engineering the database schema, generating robust PostgreSQL queries (including complex JOINs for the admin views), and crafting a premium, custom CSS design system from scratch using CSS variables. The AI also proactively audited the application to uncover and patch edge cases (like state-loss on refresh and async UI race conditions).
+All endpoints (except login and health) require a JWT token in the `Authorization` header:
+```
+Authorization: Bearer <token>
+```
 
-**Challenges encountered**: A notable challenge was coordinating the transition from a standard dark theme to a comprehensive, Stripe-inspired "light-first" design system. Changing the visual aesthetic required updating over 100 CSS tokens while ensuring that zero JSX class names broke in the process. Another hurdle involved debugging the JWT authentication flow—specifically, ensuring that expired tokens were gracefully handled by the Axios response interceptors without prematurely wiping out valid login validation errors during the authentication phase.
+### Authentication
+
+| Method | Endpoint | Description |
+|:-------|:---------|:------------|
+| `POST` | `/auth/login` | Authenticate user, returns JWT + user object |
+
+<details>
+<summary>📋 Request / Response</summary>
+
+**Request Body:**
+```json
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+```
+
+**Response (200):**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "user": {
+    "id": 1,
+    "name": "Admin Sarah",
+    "email": "admin@example.com",
+    "role": "admin",
+    "created_at": "2026-03-20T12:00:00.000Z"
+  }
+}
+```
+</details>
+
+### Orders
+
+| Method | Endpoint | Auth | Description |
+|:-------|:---------|:-----|:------------|
+| `GET` | `/orders` | JWT | List orders (customers: own only, admins: all) |
+| `GET` | `/orders/:id` | JWT | Get single order with return status |
+
+### Returns
+
+| Method | Endpoint | Auth | Description |
+|:-------|:---------|:-----|:------------|
+| `POST` | `/returns` | JWT | Submit a return request |
+| `GET` | `/returns` | JWT | List returns (customers: own, admins: all) |
+| `GET` | `/returns/:id` | JWT | Get single return with full details |
+| `PATCH` | `/returns/:id` | Admin | Approve or reject a return |
+
+<details>
+<summary>📋 Create Return — Request / Response</summary>
+
+**Request Body:**
+```json
+{
+  "order_id": 1,
+  "reason": "The noise cancellation is not working properly on the left ear cup.",
+  "condition": "defective"
+}
+```
+
+**Condition Enum:** `unopened` · `like_new` · `damaged` · `defective`
+
+**Response (201):**
+```json
+{
+  "id": 3,
+  "order_id": 1,
+  "user_id": 3,
+  "reason": "The noise cancellation is not working properly on the left ear cup.",
+  "condition": "defective",
+  "status": "pending",
+  "admin_notes": null,
+  "created_at": "2026-06-18T12:00:00.000Z",
+  "updated_at": "2026-06-18T12:00:00.000Z"
+}
+```
+</details>
+
+<details>
+<summary>📋 Update Return Status (Admin) — Request / Response</summary>
+
+**Request Body:**
+```json
+{
+  "status": "approved",
+  "admin_notes": "Verified defect. Approved for full refund."
+}
+```
+
+**Status Enum:** `approved` · `rejected`
+
+**Response (200):** Updated return object with joined order + user data.
+</details>
+
+### Error Response Format
+
+All errors follow a consistent JSON shape:
+
+```json
+{
+  "error": "Human-readable error message",
+  "field": "fieldName"
+}
+```
+
+| Status Code | Meaning |
+|:------------|:--------|
+| `200` | Success |
+| `201` | Created |
+| `400` | Validation error / bad request |
+| `401` | Authentication required / invalid token |
+| `403` | Insufficient permissions |
+| `404` | Resource not found |
+| `409` | Conflict (duplicate active return) |
+| `500` | Internal server error |
+
+### Health Check
+
+| Method | Endpoint | Description |
+|:-------|:---------|:------------|
+| `GET` | `/health` | Returns `{ status: "ok", timestamp }` |
+
+---
+
+## 📁 Project Structure
+
+```
+order-returns-system/
+│
+├── server/                          # ── Backend (Express) ──────────────
+│   ├── server.js                    # Express entry point, CORS, route mounting
+│   ├── package.json                 # Dependencies & scripts
+│   ├── reset-db.js                  # Drop/create tables + seed demo data
+│   ├── .env.example                 # Environment variable template
+│   │
+│   ├── db/
+│   │   ├── index.js                 # PostgreSQL Pool + query helper
+│   │   ├── migrations.sql           # CREATE TABLE statements + indexes
+│   │   └── seed.sql                 # INSERT seed data (static hashes)
+│   │
+│   ├── middleware/
+│   │   ├── auth.js                  # JWT verification, requireAdmin, requireOwnership
+│   │   ├── validate.js              # Request body validation (returns + status)
+│   │   └── errorHandler.js          # Global error handler (pg codes → HTTP)
+│   │
+│   ├── controllers/
+│   │   ├── orderController.js       # getOrders, getOrderById (with JOIN)
+│   │   └── returnController.js      # CRUD + business rule enforcement
+│   │
+│   └── routes/
+│       ├── authRoutes.js            # POST /login (bcrypt + JWT)
+│       ├── orderRoutes.js           # GET /orders, GET /orders/:id
+│       └── returnRoutes.js          # Full CRUD + admin middleware
+│
+├── client/                          # ── Frontend (React + Vite) ────────
+│   ├── index.html                   # HTML shell with anti-FOUC theme script
+│   ├── package.json                 # Dependencies & scripts
+│   ├── vite.config.js               # Vite + React plugin configuration
+│   ├── .env.example                 # VITE_API_URL template
+│   │
+│   ├── public/
+│   │   ├── favicon.svg              # App favicon
+│   │   └── icons.svg                # SVG icon sprite
+│   │
+│   └── src/
+│       ├── main.jsx                 # Entry point (Redux Provider, Router)
+│       ├── App.jsx                  # Route definitions + providers
+│       ├── variables.css            # 100+ design tokens (light + dark)
+│       ├── index.css                # 1,700 lines of component styles
+│       │
+│       ├── api/
+│       │   └── apiClient.js         # Axios instance with JWT interceptor
+│       │
+│       ├── app/
+│       │   └── store.js             # Redux store (auth, orders, returns)
+│       │
+│       ├── features/
+│       │   ├── auth/
+│       │   │   ├── authSlice.js     # Login thunk, logout, token persistence
+│       │   │   └── Login.jsx        # Login page with demo quick-access
+│       │   │
+│       │   ├── orders/
+│       │   │   ├── ordersSlice.js   # Fetch orders thunks
+│       │   │   ├── OrderList.jsx    # Order grid with skeletons
+│       │   │   └── OrderCard.jsx    # Order card with eligibility logic
+│       │   │
+│       │   └── returns/
+│       │       ├── returnsSlice.js  # Full CRUD thunks
+│       │       ├── ReturnForm.jsx   # Submit form with live validation
+│       │       ├── ReturnList.jsx   # Customer cards / Admin table
+│       │       ├── ReturnCard.jsx   # Return summary card
+│       │       └── ReturnDetail.jsx # Detail view + admin review panel
+│       │
+│       └── components/
+│           ├── Layout.jsx           # Page layout wrapper
+│           ├── Navbar.jsx           # Navigation + theme toggle
+│           ├── ProtectedRoute.jsx   # Auth + role guard
+│           ├── StatusBadge.jsx      # Color-coded status pills
+│           └── Toast.jsx            # Toast notification system (Context)
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 📐 Database Schema
+
+```mermaid
+erDiagram
+    USERS ||--o{ ORDERS : places
+    USERS ||--o{ RETURN_REQUESTS : submits
+    ORDERS ||--o| RETURN_REQUESTS : "has (max 1 active)"
+
+    USERS {
+        serial id PK
+        varchar name
+        varchar email UK
+        varchar password
+        varchar role "customer | admin"
+        timestamptz created_at
+    }
+
+    ORDERS {
+        serial id PK
+        integer user_id FK
+        varchar product_name
+        varchar product_image_url
+        decimal amount
+        date order_date
+        timestamptz created_at
+    }
+
+    RETURN_REQUESTS {
+        serial id PK
+        integer order_id FK
+        integer user_id FK
+        text reason
+        varchar condition "unopened | like_new | damaged | defective"
+        varchar status "pending | approved | rejected"
+        text admin_notes
+        timestamptz created_at
+        timestamptz updated_at
+    }
+```
+
+> **Partial Unique Index:** Only one active return (`pending` or `approved`) is allowed per order — enforced at the database level via `CREATE UNIQUE INDEX ... WHERE status IN ('pending', 'approved')`.
+
+---
+
+## 📏 Business Rules
+
+| # | Rule | Enforced At |
+|:--|:-----|:------------|
+| 1 | **30-day return window** — Only orders placed within the last 30 days are eligible | Server + Client |
+| 2 | **One active return per order** — No duplicate pending/approved returns | Server + DB (partial unique index) |
+| 3 | **Condition validation** — Must be `unopened`, `like_new`, `damaged`, or `defective` | Server + Client |
+| 4 | **Reason minimum length** — At least 20 characters required | Server + Client |
+| 5 | **Role guard** — Only admins can approve or reject returns | Server middleware |
+| 6 | **Ownership guard** — Customers can only access their own data | Server middleware |
+| 7 | **Immutable resolved returns** — Only `pending` returns can be updated | Server controller |
+| 8 | **JWT expiry** — Tokens expire after 24 hours | Server (JWT) |
+
+---
+
+## 🎨 Design System
+
+The UI is built on a comprehensive token-based design system with **100+ CSS custom properties**.
+
+### Color Palette
+
+| Token | Light Mode | Dark Mode | Usage |
+|:------|:-----------|:----------|:------|
+| `--color-primary` | `#6366F1` (Indigo) | `#818CF8` | Buttons, links, active states |
+| `--color-success` | `#10B981` | `#10B981` | Approved badges, approve buttons |
+| `--color-danger` | `#EF4444` | `#EF4444` | Rejected badges, reject buttons |
+| `--color-warning` | `#F59E0B` | `#F59E0B` | Pending badges |
+| `--color-surface` | `#FFFFFF` | `#151C2E` | Cards, panels |
+| `--color-bg` | `#F8FAFC` | `#0B0F1A` | Page background |
+
+### Typography
+
+- **Primary:** [Inter](https://fonts.google.com/specimen/Inter) (300–900 weights)
+- **Monospace:** [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (IDs, codes)
+
+### Animations
+
+| Animation | Used For |
+|:----------|:---------|
+| `fadeIn` | Page transitions, card entrances |
+| `scaleIn` | Login card appearance |
+| `shimmer` | Loading skeleton placeholders |
+| `spin` | Button loading spinners |
+| `toastSlideIn / Out` | Toast notifications |
+| `toastProgress` | Toast auto-dismiss countdown bar |
+
+---
+
+## 🔒 Security
+
+- **Parameterized SQL** — All queries use `$1`, `$2` placeholders (no string interpolation)
+- **Password Hashing** — bcrypt with 10 salt rounds
+- **JWT Authentication** — Tokens signed with a configurable secret, 24-hour expiry
+- **CORS** — Restricted to the frontend origin (`http://localhost:5173`)
+- **No credential leakage** — Passwords stripped from all API responses
+- **Environment variables** — All secrets configured via `.env` (never committed)
+- **Input validation** — Server-side validation on all endpoints, client-side for UX
+- **Global error handler** — Catches unhandled errors, returns generic messages (no stack traces)
+
+---
+
+## ⚙️ Environment Variables
+
+### Server (`server/.env`)
+
+| Variable | Default | Description |
+|:---------|:--------|:------------|
+| `DATABASE_URL` | `postgresql://postgres:postgres@localhost:5432/order_returns` | PostgreSQL connection string |
+| `JWT_SECRET` | `dev-secret-key-change-in-production` | Secret for signing JWT tokens |
+| `PORT` | `3001` | Express server port |
+
+### Client (`client/.env`)
+
+| Variable | Default | Description |
+|:---------|:--------|:------------|
+| `VITE_API_URL` | `http://localhost:3001/api` | Backend API base URL |
+
+---
+
+## 📜 Available Scripts
+
+### Server
+
+| Script | Command | Description |
+|:-------|:--------|:------------|
+| `npm run dev` | `nodemon server.js` | Start with auto-reload |
+| `npm start` | `node server.js` | Start production server |
+| `npm run reset` | `node reset-db.js` | Drop tables, recreate, and seed demo data |
+
+### Client
+
+| Script | Command | Description |
+|:-------|:--------|:------------|
+| `npm run dev` | `vite` | Start dev server (port 5173) |
+| `npm run build` | `vite build` | Build for production |
+| `npm run preview` | `vite preview` | Preview production build |
+
+---
+
+## 🧩 Redux State Shape
+
+```javascript
+{
+  auth: {
+    user: { id, name, email, role } | null,
+    token: "jwt..." | null,
+    status: "idle" | "loading" | "succeeded" | "failed",
+    error: "message" | null
+  },
+  orders: {
+    items: [ { id, product_name, amount, order_date, return_status, ... } ],
+    selectedOrder: { ... } | null,
+    status: "idle" | "loading" | "succeeded" | "failed",
+    error: "message" | null
+  },
+  returns: {
+    items: [ { id, order_id, reason, condition, status, product_name, ... } ],
+    selectedReturn: { ... } | null,
+    status: "idle" | "loading" | "succeeded" | "failed",
+    error: "message" | null
+  }
+}
+```
+
+---
+
+## 🗺 Roadmap
+
+- [ ] Email notifications on return status changes
+- [ ] File upload for return evidence (photos of damaged items)
+- [ ] Refund processing integration
+- [ ] Return analytics dashboard for admins
+- [ ] Pagination for large datasets
+- [ ] Export returns to CSV
+- [ ] User registration and profile management
+- [ ] Automated return approval rules (e.g., auto-approve unopened items)
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. **Fork** the repository
+2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
+3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
+4. **Push** to the branch (`git push origin feature/amazing-feature`)
+5. **Open** a Pull Request
+
+### Development Guidelines
+
+- Follow the existing code style and file structure
+- All SQL queries must use parameterized queries
+- Add proper error handling for new endpoints
+- Test both customer and admin flows
+- Ensure responsive design on mobile viewports
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+Built with ❤️ using React, Express, and PostgreSQL
+
+**[⬆ Back to Top](#-returnhub)**
+
+</div>
