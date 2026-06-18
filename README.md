@@ -534,42 +534,11 @@ The UI is built on a comprehensive token-based design system with **100+ CSS cus
 
 ---
 
-## 🗺 Roadmap
+## 🤖 AI Tools Used
 
-- [ ] Email notifications on return status changes
-- [ ] File upload for return evidence (photos of damaged items)
-- [ ] Refund processing integration
-- [ ] Return analytics dashboard for admins
-- [ ] Pagination for large datasets
-- [ ] Export returns to CSV
-- [ ] User registration and profile management
-- [ ] Automated return approval rules (e.g., auto-approve unopened items)
+This project was built with the assistance of **Google Gemini (Claude Opus 4.6)** through the **Antigravity IDE** — an agentic AI coding environment that acts as a pair programmer. The AI agent handled the initial scaffolding of both the backend (Express server, routes, controllers, middleware, database migrations) and the frontend (React components, Redux slices, CSS design system), working through parallel subagents that built the server and client simultaneously. It also generated the database seed data, wrote the comprehensive README and case study documentation, and performed cross-cutting integration fixes to ensure the frontend API calls aligned with backend route signatures and response shapes.
 
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-### Development Guidelines
-
-- Follow the existing code style and file structure
-- All SQL queries must use parameterized queries
-- Add proper error handling for new endpoints
-- Test both customer and admin flows
-- Ensure responsive design on mobile viewports
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+The AI significantly accelerated development by producing complete, working files rather than boilerplate stubs — every component, controller, and middleware was generated with full business logic, error handling, and edge case coverage from the start. Where it proved most valuable was in the tedious but critical areas: writing ~1,900 lines of token-driven CSS with light/dark theme support, crafting parameterized SQL queries with complex JOINs, and wiring up the Redux async thunk lifecycle across multiple slices. However, challenges arose during integration — the independently-built backend and frontend had mismatches that required manual correction: the backend's PATCH route used `/returns/:id/status` while the frontend called `/returns/:id`, frontend error handling read `err.response.data.message` when the backend returned `{ error: "..." }`, and the return form's condition values used title-case labels (`"Like New"`) instead of the database's snake_case enums (`"like_new"`). These integration gaps highlight that AI-generated code still requires careful human review, especially at the seams between independently developed system components.
 
 ---
 
