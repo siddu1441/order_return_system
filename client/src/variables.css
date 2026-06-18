@@ -1,0 +1,228 @@
+/* ============================================================
+   RETURNHUB — Design System Tokens
+   Inspired by Stripe & Linear: clean, light-first, structured.
+   Dark mode via [data-theme='dark'] overrides.
+   ============================================================ */
+
+/* ---- Google Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ============================================================
+   LIGHT THEME (default)
+   ============================================================ */
+:root {
+  /* ── Core Surfaces ─────────────────────────────────────── */
+  --color-bg:              #F8FAFC;
+  --color-bg-alt:          #F1F5F9;
+  --color-surface:         #FFFFFF;
+  --color-surface-hover:   #F8FAFC;
+  --color-surface-light:   #FFFFFF;
+  --color-surface-raised:  #FFFFFF;
+  --color-overlay:         rgba(15, 23, 42, 0.4);
+
+  /* ── Borders ───────────────────────────────────────────── */
+  --color-border:          #E2E8F0;
+  --color-border-light:    #CBD5E1;
+  --color-border-subtle:   #F1F5F9;
+
+  /* ── Primary (Indigo) ──────────────────────────────────── */
+  --color-primary:         #6366F1;
+  --color-primary-hover:   #4F46E5;
+  --color-primary-light:   #EEF2FF;
+  --color-primary-glow:    rgba(99, 102, 241, 0.12);
+  --color-primary-border:  rgba(99, 102, 241, 0.25);
+
+  /* ── Success ───────────────────────────────────────────── */
+  --color-success:         #10B981;
+  --color-success-hover:   #059669;
+  --color-success-bg:      #ECFDF5;
+  --color-success-border:  rgba(16, 185, 129, 0.2);
+
+  /* ── Warning ───────────────────────────────────────────── */
+  --color-warning:         #F59E0B;
+  --color-warning-hover:   #D97706;
+  --color-warning-bg:      #FFFBEB;
+  --color-warning-border:  rgba(245, 158, 11, 0.2);
+
+  /* ── Danger / Error ────────────────────────────────────── */
+  --color-danger:          #EF4444;
+  --color-danger-hover:    #DC2626;
+  --color-danger-bg:       #FEF2F2;
+  --color-danger-border:   rgba(239, 68, 68, 0.2);
+
+  /* ── Info ───────────────────────────────────────────────── */
+  --color-info:            #3B82F6;
+  --color-info-hover:      #2563EB;
+  --color-info-bg:         #EFF6FF;
+  --color-info-border:     rgba(59, 130, 246, 0.2);
+
+  /* ── Text ──────────────────────────────────────────────── */
+  --color-text:            #0F172A;
+  --color-text-secondary:  #475569;
+  --color-text-muted:      #94A3B8;
+  --color-text-inverse:    #FFFFFF;
+
+  /* ── Accent (Violet) ───────────────────────────────────── */
+  --color-accent:          #8B5CF6;
+  --color-accent-light:    rgba(139, 92, 246, 0.1);
+  --color-accent-border:   rgba(139, 92, 246, 0.2);
+
+  /* ── Typography ────────────────────────────────────────── */
+  --font-sans:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:     'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-family:   var(--font-sans);
+
+  --text-xs:       0.75rem;    /* 12px */
+  --text-sm:       0.8125rem;  /* 13px */
+  --text-base:     0.875rem;   /* 14px */
+  --text-md:       0.9375rem;  /* 15px */
+  --text-lg:       1.0625rem;  /* 17px */
+  --text-xl:       1.25rem;    /* 20px */
+  --text-2xl:      1.5rem;     /* 24px */
+  --text-3xl:      1.875rem;   /* 30px */
+  --text-4xl:      2.25rem;    /* 36px */
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+  --font-weight-extrabold:800;
+
+  /* Back-compat aliases for existing CSS that uses --font-* */
+  --font-xs:   var(--text-xs);
+  --font-sm:   var(--text-sm);
+  --font-base: var(--text-md);
+  --font-lg:   var(--text-lg);
+  --font-xl:   var(--text-xl);
+  --font-2xl:  var(--text-2xl);
+  --font-3xl:  var(--text-3xl);
+  --font-4xl:  var(--text-4xl);
+
+  /* ── Spacing (8-point scale) ───────────────────────────── */
+  --space-0:   0;
+  --space-px:  1px;
+  --space-0-5: 0.125rem;  /* 2px  */
+  --space-1:   0.25rem;   /* 4px  */
+  --space-1-5: 0.375rem;  /* 6px  */
+  --space-2:   0.5rem;    /* 8px  */
+  --space-2-5: 0.625rem;  /* 10px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-3-5: 0.875rem;  /* 14px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-7:   1.75rem;   /* 28px */
+  --space-8:   2rem;      /* 32px */
+  --space-9:   2.25rem;   /* 36px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-14:  3.5rem;    /* 56px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+
+  /* ── Border Radius ─────────────────────────────────────── */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-full: 9999px;
+
+  /* ── Shadows (Light) ───────────────────────────────────── */
+  --shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md:   0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg:   0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl:   0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.12);
+
+  /* Ring (focus) */
+  --ring-primary: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  --ring-danger:  0 0 0 3px rgba(239, 68, 68, 0.15);
+
+  /* ── Transitions ───────────────────────────────────────── */
+  --transition-fast: 0.1s ease;
+  --transition-base: 0.15s ease;
+  --transition-slow: 0.25s ease;
+
+  /* ── Layout ────────────────────────────────────────────── */
+  --navbar-height: 56px;
+  --max-width:     1200px;
+  --sidebar-width: 260px;
+}
+
+/* ============================================================
+   DARK THEME
+   Activated via <html data-theme="dark">
+   Same token names, different values — zero class duplication.
+   ============================================================ */
+[data-theme='dark'] {
+  /* ── Core Surfaces ─────────────────────────────────────── */
+  --color-bg:              #0B0F1A;
+  --color-bg-alt:          #0F1629;
+  --color-surface:         #151C2E;
+  --color-surface-hover:   #1C2540;
+  --color-surface-light:   #1E293B;
+  --color-surface-raised:  #1A2236;
+  --color-overlay:         rgba(0, 0, 0, 0.6);
+
+  /* ── Borders ───────────────────────────────────────────── */
+  --color-border:          #1E293B;
+  --color-border-light:    #334155;
+  --color-border-subtle:   #151C2E;
+
+  /* ── Primary (Indigo — brighter for dark bg) ───────────── */
+  --color-primary:         #818CF8;
+  --color-primary-hover:   #6366F1;
+  --color-primary-light:   rgba(99, 102, 241, 0.15);
+  --color-primary-glow:    rgba(129, 140, 248, 0.18);
+  --color-primary-border:  rgba(129, 140, 248, 0.3);
+
+  /* ── Success ───────────────────────────────────────────── */
+  --color-success:         #34D399;
+  --color-success-hover:   #10B981;
+  --color-success-bg:      rgba(16, 185, 129, 0.12);
+  --color-success-border:  rgba(52, 211, 153, 0.25);
+
+  /* ── Warning ───────────────────────────────────────────── */
+  --color-warning:         #FBBF24;
+  --color-warning-hover:   #F59E0B;
+  --color-warning-bg:      rgba(245, 158, 11, 0.12);
+  --color-warning-border:  rgba(251, 191, 36, 0.25);
+
+  /* ── Danger / Error ────────────────────────────────────── */
+  --color-danger:          #F87171;
+  --color-danger-hover:    #EF4444;
+  --color-danger-bg:       rgba(239, 68, 68, 0.12);
+  --color-danger-border:   rgba(248, 113, 113, 0.25);
+
+  /* ── Info ───────────────────────────────────────────────── */
+  --color-info:            #60A5FA;
+  --color-info-hover:      #3B82F6;
+  --color-info-bg:         rgba(59, 130, 246, 0.12);
+  --color-info-border:     rgba(96, 165, 250, 0.25);
+
+  /* ── Text ──────────────────────────────────────────────── */
+  --color-text:            #F1F5F9;
+  --color-text-secondary:  #94A3B8;
+  --color-text-muted:      #64748B;
+  --color-text-inverse:    #0F172A;
+
+  /* ── Accent ────────────────────────────────────────────── */
+  --color-accent:          #A78BFA;
+  --color-accent-light:    rgba(167, 139, 250, 0.12);
+  --color-accent-border:   rgba(167, 139, 250, 0.25);
+
+  /* ── Shadows (Dark — deeper, more muted) ───────────────── */
+  --shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:   0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg:   0 10px 15px -3px rgba(0, 0, 0, 0.45), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl:   0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 20px rgba(129, 140, 248, 0.15);
+
+  /* ── Focus Rings ───────────────────────────────────────── */
+  --ring-primary: 0 0 0 3px rgba(129, 140, 248, 0.25);
+  --ring-danger:  0 0 0 3px rgba(248, 113, 113, 0.2);
+}
